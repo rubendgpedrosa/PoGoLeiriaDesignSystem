@@ -199,8 +199,8 @@ export function parseMarkdown(source: string): Block[] {
   return blocks
 }
 
-/** All bullet items whose plain text mentions any query, in document order. */
-export function findBullets(blocks: Block[], queries: string[]): Inline[][] {
+/** All bullet items and paragraphs whose plain text mentions any query, in document order. */
+export function findRules(blocks: Block[], queries: string[]): Inline[][] {
   const matches: Inline[][] = []
   // Queries are written the way DESIGN.md writes them (`--success`), but the
   // parsed text has already lost its inline markers — and DESIGN.md mixes
@@ -213,8 +213,8 @@ export function findBullets(blocks: Block[], queries: string[]): Inline[][] {
       .toLowerCase()
   const needles = queries.map(normalise)
   for (const block of blocks) {
-    if (block.type !== 'list') continue
-    for (const item of block.items) {
+    const items = block.type === 'list' ? block.items : block.type === 'paragraph' ? [block.content] : []
+    for (const item of items) {
       const text = normalise(inlineText(item))
       if (needles.some((needle) => text.includes(needle))) matches.push(item)
     }

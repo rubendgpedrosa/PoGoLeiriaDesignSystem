@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { COMPONENT_DOCS, COMPONENT_GROUPS, coveredExports, docsInGroup } from '../lib/design/component-docs'
+import { designRules } from '../lib/design/design'
 import { exportedTypes, exportedValues, parseUiIndex } from '../lib/design/ui-index'
 import { pageForToken, parseTokens, tokensForPage } from '../lib/design/tokens'
 
@@ -43,6 +44,9 @@ describe('the component catalogue is the whole public surface', () => {
   it('quotes a rule for every component page', () => {
     for (const doc of COMPONENT_DOCS) {
       expect(doc.ruleQueries.length, `${doc.slug} has no rule query`).toBeGreaterThan(0)
+      for (const query of doc.ruleQueries) {
+        expect(designRules([query]), `${doc.slug}: no rule in DESIGN.md contains “${query}”`).not.toEqual([])
+      }
     }
   })
 

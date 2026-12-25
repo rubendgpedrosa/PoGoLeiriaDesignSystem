@@ -62,7 +62,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           Governing rule
         </h2>
         <div className="mt-3">
-          <RuleList queries={doc.ruleQueries} title="From DESIGN.md" limit={2} />
+          <RuleList queries={doc.ruleQueries} title="From DESIGN.md" limit={3} />
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { findBullets, inlineText, leadingStrong, parseInline, parseMarkdown, sections, slugify } from '../lib/design/markdown'
+import { findRules, inlineText, leadingStrong, parseInline, parseMarkdown, sections, slugify } from '../lib/design/markdown'
 
 const DOC = `# Design system
 
@@ -45,14 +45,14 @@ describe('DESIGN.md parser', () => {
   })
 
   it('finds the bullet that governs a token, and its leading rule name', () => {
-    const bullets = findBullets(blocks, ['`--success` is a semantic role'])
+    const bullets = findRules(blocks, ['`--success` is a semantic role'])
     expect(bullets).toHaveLength(1)
     expect(leadingStrong(bullets[0])).toBe('--success is a semantic role')
   })
 
   it('finds bullets by an ordinary substring', () => {
-    expect(findBullets(blocks, ['interactive targets'])).toHaveLength(1)
-    expect(findBullets(blocks, ['nothing here'])).toHaveLength(0)
+    expect(findRules(blocks, ['interactive targets'])).toHaveLength(1)
+    expect(findRules(blocks, ['nothing here'])).toHaveLength(0)
   })
 
   it('splits a document into sections', () => {
@@ -74,12 +74,12 @@ describe('DESIGN.md parser', () => {
 describe('DESIGN.md query matching', () => {
   it('matches a typographic apostrophe in the source against a straight one in the query', () => {
     const blocks = parseMarkdown("- A tool’s controls live in its dock.\n\n- Owner's rule.\n")
-    expect(findBullets(blocks, ["A tool's controls"])).toHaveLength(1)
-    expect(findBullets(blocks, ["Owner's rule"])).toHaveLength(1)
+    expect(findRules(blocks, ["A tool's controls"])).toHaveLength(1)
+    expect(findRules(blocks, ["Owner's rule"])).toHaveLength(1)
   })
 
   it('matches a curly query against a straight source apostrophe', () => {
     const blocks = parseMarkdown("- The owner's rule.\n")
-    expect(findBullets(blocks, ['The owner’s rule'])).toHaveLength(1)
+    expect(findRules(blocks, ['The owner’s rule'])).toHaveLength(1)
   })
 })

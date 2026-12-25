@@ -50,7 +50,7 @@ export type ComponentDoc = {
   covers: string[]
   summary: string
   props: PropTable[]
-  /** Substrings searched in DESIGN.md's bullets; the matched text is rendered. */
+  /** Substrings searched in DESIGN.md's bullets and paragraphs; the matched text is rendered. */
   ruleQueries: string[]
   /** Vendored files shown read-only under the example. */
   sourceFiles: string[]
@@ -77,7 +77,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         ],
       },
     ],
-    ruleQueries: ['Standalone secondary buttons are `Button outline`', 'Use `Button`, `Input`, `SearchField`', 'One focus treatment'],
+    ruleQueries: ['Standalone secondary buttons are `Button outline`', 'Prefer `Button`, `Input`, `SearchField`', 'One focus treatment'],
     sourceFiles: ['packages/ui/src/components/button.tsx'],
   },
   {
@@ -365,7 +365,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         ],
       },
     ],
-    ruleQueries: ['Joined choices use `SegmentedControl`', 'the same 8° joins'],
+    ruleQueries: ['Joined choices use `SegmentedControl`'],
     sourceFiles: ['packages/ui/src/components/tab-pill.tsx'],
   },
   {

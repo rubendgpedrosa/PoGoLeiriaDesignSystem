@@ -1,10 +1,10 @@
 import { readVendor } from '../source'
-import { findBullets, inlineText, leadingStrong, parseMarkdown, type Block, type Inline } from './markdown'
+import { findRules, inlineText, leadingStrong, parseMarkdown, type Block, type Inline } from './markdown'
 import { parseTokens, type TokenSet } from './tokens'
 
 /**
  * DESIGN.md, parsed once per build. Pages render its blocks; components cite
- * the bullets that govern them. No rule text is copied into a component.
+ * the rules that govern them. No rule text is copied into a component.
  */
 
 let cachedBlocks: Block[] | null = null
@@ -35,15 +35,15 @@ export function tokenMeaning(name: string): { lead: string; full: Inline[] } | n
   return { lead, full }
 }
 
-/** Bullets whose text mentions any query, deduplicated, in document order. */
+/** Rules whose text mentions any query, deduplicated, in document order. */
 export function designRules(queries: string[], limit = 3): Inline[][] {
   const seen = new Set<string>()
   const matches: Inline[][] = []
-  for (const bullet of findBullets(designBlocks(), queries)) {
-    const key = inlineText(bullet)
+  for (const rule of findRules(designBlocks(), queries)) {
+    const key = inlineText(rule)
     if (seen.has(key)) continue
     seen.add(key)
-    matches.push(bullet)
+    matches.push(rule)
     if (matches.length >= limit) break
   }
   return matches
@@ -70,19 +70,8 @@ export function tokenRuleQueries(name: string): string[] {
   if (/^(foreground|ink-.*|muted-foreground)$/.test(key)) return ['Use `text-foreground`', 'supporting copy']
   if (/^(border|hairline.*|input|control-border)$/.test(key)) return ['separate surfaces with light', 'Search fields']
   if (/^(ring)$/.test(key)) return ['One focus treatment']
-  if (/^(muted|secondary|secondary-foreground)$/.test(key)) return ['Use semantic roles first']
   if (/^(card-foreground|popover-foreground)$/.test(key)) return ['Use `text-foreground`']
   return []
-}
-
-/** A paragraph (not a bullet) whose text mentions a phrase, for rule fallbacks. */
-export function designParagraph(needle: string): Inline[] | null {
-  const wanted = needle.toLowerCase()
-  for (const block of designBlocks()) {
-    if (block.type !== 'paragraph') continue
-    if (inlineText(block.content).toLowerCase().includes(wanted)) return block.content
-  }
-  return null
 }
 
 /** A vendored file's source, for the read-only panels. */

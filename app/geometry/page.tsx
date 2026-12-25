@@ -143,9 +143,9 @@ export default function GeometryPage() {
         </div>
         <div className="mt-6">
           <RuleList
-            queries={['Separate surfaces with light, not shadow', ' .lit (in tokens.css) is the positive half', 'The hub’s three folds share one summary']}
+            queries={['Separate surfaces with light, not shadow', '`.lit` (in `tokens.css`) is the positive half', 'The hub’s three folds share one summary']}
             title="Light rules"
-            limit={2}
+            limit={3}
           />
         </div>
       </Section>
