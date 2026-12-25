@@ -13,4 +13,9 @@ describe('quests search links', () => {
     expect(parseQuestsSearch('?q=%20')).toBeNull();
   });
 
+  it('accepts the active zones its caller names, and still drops an unknown one', () => {
+    expect(parseQuestsSearch('?q=Eevee&zona=moita', ['leiria', 'marinha', 'moita'])).toEqual({ q: 'Eevee', zone: 'moita' });
+    expect(parseQuestsSearch('?q=Eevee&zona=batalha', ['leiria', 'marinha'])).toEqual({ q: 'Eevee', zone: null });
+  });
+
 });

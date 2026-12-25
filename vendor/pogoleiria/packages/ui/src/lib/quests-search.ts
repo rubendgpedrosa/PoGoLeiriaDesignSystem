@@ -5,9 +5,11 @@
  * address.
  */
 
-export type QuestsZone = 'leiria' | 'marinha';
+/** An area key from the registry (lib/areas.ts): data, not a union. */
+export type QuestsZone = string;
 export type QuestsSearch = { q: string; zone: QuestsZone | null };
 
+/** The zones the site always had, for callers that have not read the registry. */
 const ZONES: readonly QuestsZone[] = ['leiria', 'marinha'];
 
 /** The shell's address for Quests searched for `q`, in `zone` when given. */
@@ -17,12 +19,16 @@ export function questsSearchHref(q: string, zone?: QuestsZone | null): string {
   return `/quests?${params}`;
 }
 
-/** A search from `?q=…&zona=…`, or null. Bounded: it comes from an address. */
-export function parseQuestsSearch(search: string): QuestsSearch | null {
+/**
+ * A search from `?q=…&zona=…`, or null. Bounded: it comes from an address.
+ * `zones` are the active area keys; a `zona` outside them is dropped rather
+ * than guessed.
+ */
+export function parseQuestsSearch(search: string, zones: readonly QuestsZone[] = ZONES): QuestsSearch | null {
   const params = new URLSearchParams(search);
   const q = params.get('q')?.trim().slice(0, 60) ?? '';
   if (!q) return null;
   const zona = params.get('zona');
-  return { q, zone: ZONES.includes(zona as QuestsZone) ? (zona as QuestsZone) : null };
+  return { q, zone: zona !== null && zones.includes(zona) ? zona : null };
 }
 

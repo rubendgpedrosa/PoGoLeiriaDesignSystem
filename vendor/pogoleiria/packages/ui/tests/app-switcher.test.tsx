@@ -16,7 +16,7 @@ describe('AppSwitcher', () => {
     render(<Switcher current="quests" />)
     expect(screen.getByRole('link', { name: 'Mapa' })).toHaveAttribute(
       'href',
-      'https://pogoleiria.pt'
+      'https://pogoleiria.pt/mapa'
     )
     expect(screen.getByRole('link', { name: 'Pokédex' })).toHaveAttribute(
       'href',
@@ -106,6 +106,9 @@ describe('AppSwitcher — routing inside a shell', () => {
     expect(POGO_ROUTES.map((t) => t.id)).toEqual(POGO_TOOLS.map((t) => t.id))
     expect(POGO_ROUTES.map((t) => t.label)).toEqual(POGO_TOOLS.map((t) => t.label))
     expect(POGO_ROUTES.every((t) => t.href.startsWith('/'))).toBe(true)
+    expect(POGO_TOOLS.map((t) => new URL(t.href).pathname)).toEqual(POGO_ROUTES.map((t) => t.href))
+    // `/` is Início, not a tool.
+    expect(POGO_ROUTES.map((t) => t.href)).not.toContain('/')
     // Distinct routes, so no two tools can resolve to the same page.
     expect(new Set(POGO_ROUTES.map((t) => t.href)).size).toBe(POGO_ROUTES.length)
   })

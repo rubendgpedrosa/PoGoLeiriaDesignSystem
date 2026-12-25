@@ -53,6 +53,8 @@ function DockSearch({
   ariaLabel,
   clearLabel,
   disabled = false,
+  ariaControls,
+  ariaActiveDescendant,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -60,6 +62,9 @@ function DockSearch({
   ariaLabel: string;
   clearLabel: string;
   disabled?: boolean;
+  /** The id of the list this field's arrow keys move through, and of its row they are on: a screen reader then says the row. */
+  ariaControls?: string;
+  ariaActiveDescendant?: string;
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   return (
@@ -82,7 +87,9 @@ function DockSearch({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="h-full min-w-0 flex-1 bg-transparent text-body font-medium text-ink-strong outline-none placeholder:font-normal placeholder:text-ink-subtle [&::-webkit-search-cancel-button]:hidden"
+        aria-controls={ariaControls}
+        aria-activedescendant={ariaActiveDescendant}
+        className="h-full min-w-0 flex-1 bg-transparent text-body font-medium text-ink-strong outline-none placeholder:font-normal placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
       />
     </label>
   );

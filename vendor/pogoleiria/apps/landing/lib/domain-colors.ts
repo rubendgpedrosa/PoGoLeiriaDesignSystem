@@ -63,10 +63,9 @@ export const CATEGORY_COLORS: Record<Category, string> = {
  */
 export const EVENT_TYPE_COLORS: Record<string, string> = {
   event: "oklch(0.78 0.10 250)",
-  community_day: "oklch(0.80 0.14 145)",
-  spotlight: "oklch(0.80 0.13 300)",
+  "community-day": "oklch(0.80 0.14 145)",
+  "pokemon-spotlight-hour": "oklch(0.80 0.13 300)",
   raid: "oklch(0.78 0.14 350)",
-  "raid-battles": "oklch(0.78 0.14 350)",
   research: "oklch(0.80 0.11 195)",
   season: "var(--color-ink-muted)",
 }

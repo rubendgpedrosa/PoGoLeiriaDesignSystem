@@ -1,4 +1,4 @@
-import type { TeamSplit } from "@/lib/stats"
+import type { TeamSplit } from "@/lib/hub/stats"
 
 /**
  * Domain colours, not UI tokens — the same call DESIGN.md makes for category

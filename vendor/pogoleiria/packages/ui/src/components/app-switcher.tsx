@@ -151,7 +151,7 @@ function AppSwitcher({
  * All three live in the shell now; no tool has a hostname of its own.
  */
 const POGO_TOOLS: AppSwitcherItem[] = [
-  { id: 'map', label: 'Mapa', href: 'https://pogoleiria.pt', icon: <MapPin /> },
+  { id: 'map', label: 'Mapa', href: 'https://pogoleiria.pt/mapa', icon: <MapPin /> },
   { id: 'quests', label: 'Quests', href: 'https://pogoleiria.pt/quests', icon: <Binoculars /> },
   { id: 'pokedex', label: 'Pokédex', href: 'https://pogoleiria.pt/pokedex', icon: <PokedexIcon /> },
 ];
@@ -162,7 +162,7 @@ const POGO_TOOLS: AppSwitcherItem[] = [
  * order, labels or icons while the standalone apps are still deployed.
  */
 const POGO_ROUTES: AppSwitcherItem[] = [
-  { id: 'map', label: 'Mapa', href: '/', icon: <MapPin /> },
+  { id: 'map', label: 'Mapa', href: '/mapa', icon: <MapPin /> },
   { id: 'quests', label: 'Quests', href: '/quests', icon: <Binoculars /> },
   { id: 'pokedex', label: 'Pokédex', href: '/pokedex', icon: <PokedexIcon /> },
 ];

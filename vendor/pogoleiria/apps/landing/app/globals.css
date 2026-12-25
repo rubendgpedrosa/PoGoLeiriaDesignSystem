@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 @import '@pogoleiria/ui/tokens.css';
 @source '../../../packages/ui/src';
 
@@ -10,6 +9,12 @@
   /* The mark behind every page header (packages/ui, .page-brand): the owner's text-free
      400px artwork on a transparent background. */
   --brand-mark: url("/brand-header-400.webp");
+}
+
+/* A tablet held upright, from the iPad mini (744px) up; md (768px) left the
+   mini on the phone layout. The hub's two columns start here (app/@hub/page.tsx). */
+@theme {
+  --breakpoint-tablet: 45rem;
 }
 
 @layer base {
@@ -66,26 +71,16 @@
 }
 
 /* The type scale (micro 10 → hero 44) lives in @pogoleiria/ui/tokens.css,
-   shared by all three apps; it started here. */
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out 3;
-}
+   shared by the hub and every tool. */
 
 /*
  * The suite's reduced-motion contract, for the hub.
  *
  * tokens.css carries this block scoped to [data-slot="app-shell"], which
- * quests, dex and trades all render inside. The hub does not: it scrolls
- * inside the shell's frame rather than owning the viewport, so AppShell's
- * h-[100dvh] overflow-hidden would break it. It was therefore the one page
- * in the suite where "reduce motion" only silenced the floating logo and
- * left every transition, ping and spin running.
+ * Quests and the Pokédex render inside. The hub does not: it scrolls inside
+ * the shell's hub view rather than owning the viewport, so AppShell's
+ * h-[100dvh] overflow-hidden would break it. Without this block "reduce
+ * motion" leaves every transition, ping and spin on the hub running.
  */
 @media (prefers-reduced-motion: reduce) {
   [data-hub],
@@ -116,12 +111,15 @@
  * Off at lg, where the rails stop scrolling and lay out as a grid or a list.
  */
 .rail-fade {
+  /* As wide as the fade, so the last item is clear of it at the end. */
+  padding-right: 2rem;
   -webkit-mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent 100%);
   mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent 100%);
 }
 
 @media (min-width: 64rem) {
   .rail-fade {
+    padding-right: 0;
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -171,6 +169,16 @@
   mask-image: none;
 }
 
+/* A native select with the suite's chevron: the browser's own touches the border. */
+.select-chevron {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
+
 /* The hub's one expressive CTA: a little more theatre than a normal control,
    keeping the same ember/gold vocabulary. The ask sits beside the card from lg
    — one card alone on a full-width rule left three quarters of the row empty
@@ -214,9 +222,10 @@
   transform: rotate(22deg);
 }
 
-.hub-support__link:hover {
-  filter: saturate(1.1) brightness(1.06);
-  transform: translateY(-2px) rotate(-0.4deg);
+@media (hover: hover) {
+  .hub-support__link:hover {
+    filter: saturate(1.1) brightness(1.06);
+  }
 }
 
 .hub-support__link:active { transform: translateY(0) scale(0.99); }
@@ -262,9 +271,11 @@
   transition: transform var(--motion-standard), background var(--motion-standard);
 }
 
-.hub-support__link:hover .hub-support__arrow {
-  background: color-mix(in oklch, var(--color-ink-bright) 18%, transparent);
-  transform: translate(2px, -2px);
+@media (hover: hover) {
+  .hub-support__link:hover .hub-support__arrow {
+    background: color-mix(in oklch, var(--color-ink-bright) 18%, transparent);
+    transform: translate(2px, -2px);
+  }
 }
 
 .hub-support__action {
@@ -282,6 +293,18 @@
   font-size: var(--text-label);
   line-height: 1.4;
 }
+
+/* The map's Perfil sheet: the same card, sized to the sheet's 44px rows. */
+.hub-support__action.hub-support__action--compact { width: 100%; }
+.hub-support__action--compact .hub-support__link { min-height: 3.5rem; padding-block: 0.5rem; }
+.hub-support__action--compact .hub-support__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-ember) 18%, transparent);
+}
+.hub-support__action--compact .hub-support__icon svg { width: 1.125rem; height: 1.125rem; }
+.hub-support__action--compact .hub-support__title { font-size: var(--text-body); }
+.hub-support__action--compact .hub-support__arrow { width: 2rem; height: 2rem; }
 
 @media (min-width: 64rem) {
   .hub-support__inner {
@@ -335,7 +358,9 @@
   .app-navigation-desktop {
     position: relative;
     isolation: isolate;
-    min-height: 108px;
+    /* 10 % slimmer than the first 108px (owner, 2026-11-07: "a bit too
+       thick"), the tabs with it. */
+    min-height: 97px;
     background: linear-gradient(110deg, var(--color-surface-raised), var(--background) 55%, var(--color-surface-sunken));
   }
   .app-navigation-desktop::before {
@@ -371,7 +396,7 @@
   }
   .app-navigation-desktop [data-slot="app-switcher-item"] {
     min-width: 104px;
-    min-height: 52px;
+    min-height: 48px;
     border-radius: var(--radius-lg);
   }
   .app-navigation-desktop [data-slot="app-switcher-item"][aria-current="page"] {

@@ -20,7 +20,8 @@ import { cn } from '../lib/utils';
  *
  * The shell's desktop header carries the brand.
  * `titleDesktopHidden` hides the title there too (the hub, whose title is
- * the brand); `trailing` always stays.
+ * the brand), but keeps it as the page's h1 for a screen reader; `trailing`
+ * always stays.
  */
 function PageHeader({
   logo,
@@ -49,15 +50,17 @@ function PageHeader({
       <span aria-hidden="true" className="page-brand" />
       <div className="flex min-w-0 items-center gap-3">
         {logo ? <span className={cn('shrink-0', logoDesktopHidden && 'lg:hidden')}>{logo}</span> : null}
-        <div className={cn('min-w-0 flex-1', titleDesktopHidden && 'lg:hidden')}>
+        <div className={cn('min-w-0 flex-1', titleDesktopHidden && 'lg:sr-only')}>
           {typeof title === 'string' ? (
-            <h1 className="flex min-h-11 items-center truncate font-display text-2xl font-extrabold leading-none tracking-[-0.03em] text-ink-bright">
-              {title}
+            <h1 className="flex min-h-11 items-center font-display text-2xl font-extrabold leading-none tracking-[-0.03em] text-ink-bright">
+              {/* A flex box cuts its own text with no ellipsis; the span has one. */}
+              <span className="truncate">{title}</span>
             </h1>
           ) : (
             title
           )}
-          <p className="h-4 truncate text-label leading-4 text-ink-muted">{meta ?? ' '}</p>
+          {/* A minimum, not a height: with a large text setting the line grows. */}
+          <p className="min-h-4 truncate text-label leading-4 text-ink-muted">{meta ?? ' '}</p>
         </div>
         {trailing ? <div className="ml-auto shrink-0">{trailing}</div> : null}
       </div>

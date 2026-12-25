@@ -13,7 +13,9 @@ describe('PageHeader', () => {
 
   it('keeps the meta line even when empty, so every header is one height', () => {
     const { container } = render(<PageHeader title="Comunidade" />);
-    expect(container.querySelector('p.h-4')).not.toBeNull();
+    expect(container.querySelector('p.min-h-4')).not.toBeNull();
+    // A fixed height cuts the line in half at a large text setting.
+    expect(container.querySelector('p.h-4')).toBeNull();
   });
 
   it('can hide optional header art on desktop while keeping a trainer avatar', () => {
