@@ -30,6 +30,9 @@
       "@/lib/quests/pogo-types": [
         "./stubs/pogo-types.ts"
       ],
+      "@/lib/hub/stats": [
+        "./stubs/stats.ts"
+      ],
       "@/lib/stats": [
         "./stubs/stats.ts"
       ],
