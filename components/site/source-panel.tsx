@@ -17,7 +17,7 @@ export function SourcePanel({ files }: { files: string[] }) {
             <span className="ml-auto text-label text-ink-subtle group-open:hidden">Show</span>
             <span className="ml-auto hidden text-label text-ink-subtle group-open:inline">Hide</span>
           </summary>
-          <pre className="max-h-[32rem] overflow-auto border-t border-hairline bg-surface-sunken p-4 font-mono text-label leading-relaxed text-ink-label">
+          <pre tabIndex={0} className="max-h-[32rem] overflow-auto border-t border-hairline bg-surface-sunken p-4 font-mono text-label leading-relaxed text-ink-label">
             <code>{componentSource(file)}</code>
           </pre>
         </details>

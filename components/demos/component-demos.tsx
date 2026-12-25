@@ -661,7 +661,7 @@ function UtilitiesDemo() {
   return (
     <div>
       <Row label="cn()" note="clsx plus tailwind-merge, extended so text-body is read as a font size and not dropped when a text colour sits beside it in the same call.">
-        <pre className="w-full overflow-x-auto rounded-xl border border-hairline bg-surface-sunken p-4 font-mono text-label text-ink-label">
+        <pre tabIndex={0} className="w-full overflow-x-auto rounded-xl border border-hairline bg-surface-sunken p-4 font-mono text-label text-ink-label">
           <code>{`cn('px-2 text-body', 'text-ink-muted', 'text-ink-bright')\n→ ${merged}`}</code>
         </pre>
       </Row>

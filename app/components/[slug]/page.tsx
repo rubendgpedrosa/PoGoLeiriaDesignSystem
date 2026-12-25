@@ -75,7 +75,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             {doc.props.map((table) => (
               <div key={table.title}>
                 <h3 className="font-display text-title font-bold text-ink-bright">{table.title}</h3>
-                <div className="mt-2 overflow-x-auto rounded-xl border border-hairline">
+                <div tabIndex={0} className="mt-2 overflow-x-auto rounded-xl border border-hairline">
                   <table className="w-full min-w-[680px] border-collapse text-left">
                     <thead>
                       <tr className="bg-surface-raised">
@@ -137,7 +137,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
                 <span className="ml-auto text-label text-ink-subtle group-open:hidden">Show</span>
                 <span className="ml-auto hidden text-label text-ink-subtle group-open:inline">Hide</span>
               </summary>
-              <pre className="max-h-[32rem] overflow-auto border-t border-hairline bg-surface-sunken p-4 font-mono text-label leading-relaxed text-ink-label">
+              <pre tabIndex={0} className="max-h-[32rem] overflow-auto border-t border-hairline bg-surface-sunken p-4 font-mono text-label leading-relaxed text-ink-label">
                 <code>{componentSource(file)}</code>
               </pre>
             </details>

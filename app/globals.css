@@ -35,7 +35,7 @@
 
   /* One focus treatment, from DESIGN.md: outline-ember-bright. SearchField
    * draws its own frame-level ring, so its inner input is left out. */
-  :where(a, button, summary, [role='button'], [role='tab'], input, select, textarea):where(:not([data-slot='search-field'] *)):focus-visible {
+  :where(a, button, summary, [role='button'], [role='tab'], input, select, textarea, [tabindex='0']):where(:not([data-slot='search-field'] *)):focus-visible {
     outline: 2px solid var(--color-ember-bright);
     outline-offset: 2px;
   }

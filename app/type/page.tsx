@@ -57,7 +57,7 @@ export default function TypePage() {
                 <span className="font-display text-label font-bold tabular-nums text-ink-subtle">{px}px</span>
               </div>
 
-              <div className="mt-3 flex flex-col gap-3 overflow-x-auto">
+              <div tabIndex={0} className="mt-3 flex flex-col gap-3 overflow-x-auto">
                 <div>
                   <p className="text-micro font-bold uppercase tracking-[0.15em] text-ink-subtle">Figtree · font-sans</p>
                   <p
@@ -87,7 +87,7 @@ export default function TypePage() {
         title="Figures and tabular numerals"
         intro="Counts, ratios and percentages are set in the display face with tabular-nums, so digits line up between one row and the next. Proportional figures drift and turn a column into a ragged edge."
       >
-        <div className="overflow-x-auto rounded-xl border border-hairline bg-surface-raised p-4 lit">
+        <div tabIndex={0} className="overflow-x-auto rounded-xl border border-hairline bg-surface-raised p-4 lit">
           <table className="border-collapse text-left">
             <thead>
               <tr className="text-micro font-bold uppercase tracking-[0.15em] text-ink-subtle">
@@ -152,7 +152,7 @@ export default function TypePage() {
       >
         <div className="rounded-xl border border-hairline bg-surface-raised p-4 lit">
           <p className="text-micro font-bold uppercase tracking-[0.15em] text-ink-subtle">apps/landing/app/globals.css</p>
-          <pre className="mt-2 overflow-x-auto font-mono text-label leading-relaxed text-ink-label">
+          <pre tabIndex={0} className="mt-2 overflow-x-auto font-mono text-label leading-relaxed text-ink-label">
             <code>{importLine}</code>
           </pre>
           <p className="mt-3 max-w-[70ch] text-label leading-relaxed text-ink-muted">

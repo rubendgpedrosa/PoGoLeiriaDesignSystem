@@ -75,7 +75,7 @@ export function ColourTable({
   showMeaning?: boolean
 }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-hairline">
+    <div tabIndex={0} className="overflow-x-auto rounded-xl border border-hairline">
       <table className="w-full min-w-[860px] border-collapse text-left">
         <thead>
           <tr className="bg-surface-raised">
@@ -173,7 +173,7 @@ export function SemanticRoleCards({
 /** Geometry declarations: no swatches, but the exact declared and computed value. */
 export function GeometryTokenTable({ tokens }: { tokens: Token[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-hairline">
+    <div tabIndex={0} className="overflow-x-auto rounded-xl border border-hairline">
       <table className="w-full min-w-[720px] border-collapse text-left">
         <thead>
           <tr className="bg-surface-raised">

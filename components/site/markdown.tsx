@@ -105,6 +105,7 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
         return (
           <pre
             key={index}
+            tabIndex={0}
             className="overflow-x-auto rounded-xl border border-hairline bg-surface-sunken p-4 font-mono text-label leading-relaxed text-ink-label"
           >
             <code>{block.text}</code>
